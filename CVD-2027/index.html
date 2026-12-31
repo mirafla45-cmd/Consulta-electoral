@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta property="og:title" content="Despertar Trinitario — Registro CVD">
-<meta property="og:description" content="Únete a la Cadena de Vigilancia por la Dominicanidad y obtén tu código único.">
-<meta property="og:image" content="https://mirafla45-cmd.github.io/Consulta-electoral/CVD-2027/portada.jpg">
-<meta property="og:url" content="https://mirafla45-cmd.github.io/Consulta-electoral/CVD-2027/">
-<meta property="og:type" content="website">
+  <meta property="og:description" content="Únete a la Cadena de Vigilancia por la Dominicanidad y obtén tu código único.">
+  <meta property="og:image" content="https://mirafla45-cmd.github.io/Consulta-electoral/CVD-2027/portada.jpg">
+  <meta property="og:url" content="https://mirafla45-cmd.github.io/Consulta-electoral/CVD-2027/">
+  <meta property="og:type" content="website">
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -133,6 +133,7 @@
       transition: background 0.2s;
     }
     button:hover { background: #a80d1e; }
+    button:disabled { background: #a0aec0; cursor: not-allowed; }
     .btn-wa {
       background: #25d366;
       display: inline-block;
@@ -265,7 +266,7 @@
       </div>
 
       <p id="errorMsg" class="error"></p>
-      <button type="submit">Generar mi código único</button>
+      <button type="submit" id="btnEnviar">Generar mi código único</button>
     </form>
 
     <div id="resultado" class="resultado">
@@ -295,7 +296,7 @@
   </div>
 
   <script>
-    var MIEMBROS_POR_COMITE = 81;
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxr3fqnS375pvszaofWnttLnnjOWZTbSC1v8f0CnMRZ78YvCwSUN7BCnjQNUFUDefznxw/exec";
 
     var seriesPorProvincia = {
       "Distrito Nacional y Santo Domingo": [
@@ -742,18 +743,6 @@
 
     var enlaceGeneradoGlobal = "";
 
-    function obtenerRegistros() {
-      try {
-        return JSON.parse(localStorage.getItem('cvd_registros') || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function calcularComite(posicion) {
-      return Math.floor((posicion - 1) / MIEMBROS_POR_COMITE) + 1;
-    }
-
     function cargarPueblos() {
       var selectProvincia = document.getElementById('provincia');
       var selectPueblo = document.getElementById('pueblo');
@@ -795,15 +784,6 @@
       }
     }
 
-    function generarCodigoCVD(comite, serie, posicion, esDominicanoCadena) {
-      var comiteFmt = String(comite).padStart(3, '0');
-      var serieFmt = String(serie).padStart(3, '0');
-      var posicionFmt = String(posicion).padStart(6, '0');
-      return esDominicanoCadena
-        ? 'CVD-' + comiteFmt + '-' + serieFmt + '-' + posicionFmt
-        : 'COL-' + comiteFmt + '-' + posicionFmt;
-    }
-
     function copiarEnlace() {
       if (!enlaceGeneradoGlobal) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -828,7 +808,9 @@
       cargarPueblos();
 
       var urlParams = new URLSearchParams(window.location.search);
-      var refCodigo = urlParams.get('ref');
+      var refCodigo = urlParams.get('ref') || '';
+      var origenParam = urlParams.get('origen') || (refCodigo ? 'referido' : 'directo');
+
       if (refCodigo) {
         document.getElementById('refBanner').classList.remove('hidden');
         document.getElementById('refText').textContent = refCodigo;
@@ -837,6 +819,7 @@
       document.getElementById('cvdForm').addEventListener('submit', function(e) {
         e.preventDefault();
         var errorMsg = document.getElementById('errorMsg');
+        var btnEnviar = document.getElementById('btnEnviar');
         errorMsg.style.display = 'none';
 
         var nombre = document.getElementById('nombre').value.trim();
@@ -864,54 +847,59 @@
           }
         }
 
-        var registros = obtenerRegistros();
-        var duplicadoTel = registros.find(function(r) { return r.telefono === telefono; });
-        if (duplicadoTel) {
-          errorMsg.textContent = 'Este teléfono ya está registrado con el código: ' + duplicadoTel.codigo;
-          errorMsg.style.display = 'block';
-          return;
-        }
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = 'Generando tu código...';
 
-        var duplicadoNombre = registros.find(function(r) { return r.nombre.toLowerCase() === nombre.toLowerCase(); });
-        if (duplicadoNombre) {
-          errorMsg.textContent = 'Ya existe un registro con este mismo nombre y apellidos.';
-          errorMsg.style.display = 'block';
-          return;
-        }
-
-        var posicion = registros.length + 1;
-        var comite = calcularComite(posicion);
-        var codigoFinal = generarCodigoCVD(comite, serie, posicion, esDominicanoCadena);
-
-        registros.push({
+        var payload = {
           nombre: nombre,
           telefono: telefono,
           tipo: tipo,
-          comite: comite,
           provincia: esDominicanoCadena ? selectProvincia.value : 'Exterior / Externo',
           pueblo: puebloTexto,
           serie: serie,
-          posicion: posicion,
-          codigo: codigoFinal,
-          referido_por: refCodigo || null,
-          estado: 'Pendiente de verificación',
-          fecha: new Date().toLocaleString('es-DO')
+          referido_por: refCodigo,
+          origen: origenParam
+        };
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(resp) {
+          if (!resp.ok) {
+            errorMsg.textContent = resp.error || 'No se pudo completar el registro.';
+            errorMsg.style.display = 'block';
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = 'Generar mi código único';
+            return;
+          }
+
+          var codigoFinal = resp.codigo;
+          var comite = resp.comite;
+          var posicion = resp.posicion;
+
+          var baseUrl = window.location.href.split('?')[0];
+          enlaceGeneradoGlobal = baseUrl + '?ref=' + codigoFinal + '&origen=referido';
+          var textoWA = encodeURIComponent(
+            'Ya tengo mi código en la Cadena de Vigilancia por la Dominicanidad (' + codigoFinal + '). ' +
+            'Únete con mi enlace para reclamar tu número y activar nuestra célula: ' + enlaceGeneradoGlobal
+          );
+
+          document.getElementById('cvdForm').style.display = 'none';
+          document.getElementById('codigoGenerado').textContent = codigoFinal;
+          document.getElementById('detalleComite').textContent =
+            'Comité asignado: ' + String(comite).padStart(3, '0') + ' (Posición ' + posicion + ' de la cadena)';
+          document.getElementById('waLink').href = 'https://wa.me/?text=' + textoWA;
+          document.getElementById('resultado').style.display = 'block';
+        })
+        .catch(function() {
+          errorMsg.textContent = 'Error de conexión con el servidor. Intenta nuevamente en unos segundos.';
+          errorMsg.style.display = 'block';
+          btnEnviar.disabled = false;
+          btnEnviar.textContent = 'Generar mi código único';
         });
-        localStorage.setItem('cvd_registros', JSON.stringify(registros));
-
-        var baseUrl = window.location.href.split('?')[0];
-        enlaceGeneradoGlobal = baseUrl + '?ref=' + codigoFinal;
-        var textoWA = encodeURIComponent(
-          'Ya tengo mi código en la Cadena de Vigilancia por la Dominicanidad (' + codigoFinal + '). ' +
-          'Únete con mi enlace para reclamar tu número y activar nuestra célula: ' + enlaceGeneradoGlobal
-        );
-
-        document.getElementById('cvdForm').style.display = 'none';
-        document.getElementById('codigoGenerado').textContent = codigoFinal;
-        document.getElementById('detalleComite').textContent =
-          'Comité asignado: ' + String(comite).padStart(3, '0') + ' (Posición ' + posicion + ' de la cadena)';
-        document.getElementById('waLink').href = 'https://wa.me/?text=' + textoWA;
-        document.getElementById('resultado').style.display = 'block';
       });
     }
 
