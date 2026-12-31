@@ -1,1 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro – Despertar Trinitario (CVD)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #002d62 0%, #0b1c36 100%);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      color: #1a202c;
+      width: 100%;
+      max-width: 500px;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      border-top: 6px solid #ce1126;
+    }
+    h1 {
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+      color: #002d62;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #4a5568;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      color: #2d3748;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #1a202c;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #002d62;
+      box-shadow: 0 0 0 2px rgba(0,45,98,0.15);
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .radio-option input { width: auto; margin-top: 3px; }
+    .serie-preview {
+      margin-top: 8px;
+      background: #edf2f7;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #002d62;
+      font-weight: 700;
+      text-align: center;
+    }
+    .manual-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4a5568;
+      cursor: pointer;
+    }
+    .manual-toggle input { width: auto; }
+    .manual-box {
+      background: #f7fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .aviso-depuracion {
+      margin-top: 14px;
+      background: #fff5f5;
+      border-left: 4px solid #ce1126;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #742a2a;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      background: #ce1126;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.98rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #a80d1e; }
+    .btn-wa {
+      background: #25d366;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 6px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .btn-wa:hover { background: #1da851; }
+    .btn-copy {
+      background: #002d62;
+      margin-top: 10px;
+    }
+    .btn-copy:hover { background: #001f44; }
+    .btn-secondary {
+      background: #4a5568;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover { background: #2d3748; }
+    .resultado {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .codigo-box {
+      background: #f0f4f8;
+      border: 2px dashed #002d62;
+      padding: 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #002d62;
+      letter-spacing: 1px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+    .slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .slot {
+      width: 55px;
+      height: 55px;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #718096;
+      font-weight: bold;
+    }
+    .ref-badge {
+      background: #edf2f7;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #2d3748;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .error {
+      color: #ce1126;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      display: none;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
 
+  <div class="card">
+    <h1>Despertar Trinitario</h1>
+    <p class="subtitle">Cadena de Vigilancia por la Dominicanidad (CVD)</p>
+
+    <form id="cvdForm">
+      <div id="refBanner" class="ref-badge hidden">
+        Invitado por: <strong id="refText"></strong>
+      </div>
+
+      <label for="nombre">Nombre completo o alias</label>
+      <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
+
+      <label for="telefono">Teléfono (WhatsApp)</label>
+      <input type="tel" id="telefono" placeholder="Ej. +1 809 000 0000" required />
+
+      <label>Condición de participación</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="tipo" value="CVD" checked onchange="toggleSerie(true)" />
+          <span><strong>Cadena Trinitaria (CVD):</strong> Soy hijo/a de padre o madre dominicana.</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="tipo" value="COL" onchange="toggleSerie(false)" />
+          <span><strong>Colaborador externo (COL):</strong> Nacionalizado o apoyo externo.</span>
+        </label>
+      </div>
+
+      <div id="serieGroup">
+        <label for="provincia">1. Selecciona tu Provincia de nacimiento</label>
+        <select id="provincia" onchange="cargarPueblos()"></select>
+
+        <label for="pueblo">2. Selecciona tu Pueblo / Municipio / Distrito</label>
+        <select id="pueblo" onchange="actualizarPreviewSerie()"></select>
+
+        <label class="manual-toggle">
+          <input type="checkbox" id="chkManual" onchange="toggleManual()" />
+          <span>¿No aparece tu pueblo? Escribir pueblo y serie manualmente</span>
+        </label>
+
+        <div id="manualBox" class="manual-box hidden">
+          <label for="puebloManual" style="margin-top:0;">Nombre del pueblo / municipio</label>
+          <input type="text" id="puebloManual" placeholder="Ej. Distrito Municipal..." />
+          <label for="serieManual">Número de serie (3 dígitos)</label>
+          <input type="text" id="serieManual" maxlength="3" placeholder="Ej. 082" oninput="actualizarPreviewSerie()" />
+        </div>
+
+        <div id="seriePreview" class="serie-preview">Código de serie de este pueblo: 001</div>
+      </div>
+
+      <div class="aviso-depuracion">
+        <strong>Nota importante:</strong> Al completarse un comité de 81 miembros, su directiva verificará la autenticidad de cada integrante (pudiendo requerir acta de nacimiento). Quien no sea hijo/a de padre o madre dominicana será dado de baja de la cadena CVD.
+      </div>
+
+      <p id="errorMsg" class="error"></p>
+      <button type="submit">Generar mi código único</button>
+    </form>
+
+    <div id="resultado" class="resultado">
+      <p style="margin:0; font-size:0.9rem; color:#4a5568;">Registro completado. Tu código único es:</p>
+      <div id="codigoGenerado" class="codigo-box">CVD-001-001-000001</div>
+      <p id="detalleComite" style="font-size:0.84rem; color:#002d62; font-weight:600; margin: -6px 0 12px;"></p>
+
+      <p style="font-size:0.85rem; color:#2d3748; margin-bottom:4px;">
+        <strong>Regla de 3:</strong> Comparte tu enlace con 3 dominicanos para activar tu célula:
+      </p>
+      <div class="slots">
+        <div class="slot">1</div>
+        <div class="slot">2</div>
+        <div class="slot">3</div>
+      </div>
+
+      <a id="waLink" href="#" target="_blank" class="btn-wa">
+        Enviar a 3 amigos por WhatsApp
+      </a>
+      <button type="button" class="btn-copy" onclick="copiarEnlace()">
+        Copiar enlace de referido
+      </button>
+      <button type="button" class="btn-secondary" onclick="location.reload()">
+        Registrar otra persona
+      </button>
+    </div>
+  </div>
+
+  <script>
+    var MIEMBROS_POR_COMITE = 81;
+
+    var seriesPorProvincia = {
+      "Distrito Nacional y Santo Domingo": [
+        { pueblo: "Distrito Nacional", serie: "001" },
+        { pueblo: "Santo Domingo", serie: "001" },
+        { pueblo: "Santo Domingo Este", serie: "001" },
+        { pueblo: "Santo Domingo Norte", serie: "001" },
+        { pueblo: "Santo Domingo Oeste", serie: "001" },
+        { pueblo: "San Luis", serie: "001" },
+        { pueblo: "Boca Chica", serie: "001" },
+        { pueblo: "La Caleta", serie: "001" },
+        { pueblo: "Pantoja", serie: "001" },
+        { pueblo: "Los Alcarrizos", serie: "001" },
+        { pueblo: "Palmarejo / Villa Linda", serie: "001" },
+        { pueblo: "Pedro Brand", serie: "001" },
+        { pueblo: "La Guaba", serie: "001" },
+        { pueblo: "La Guayiga", serie: "001" },
+        { pueblo: "Hato Viejo", serie: "001" },
+        { pueblo: "San Antonio de Guerra", serie: "006" },
+        { pueblo: "Villa Mella", serie: "007" },
+        { pueblo: "La Victoria", serie: "009" }
+      ],
+      "Azua": [
+        { pueblo: "Azua de Compostela", serie: "010" },
+        { pueblo: "Barrera", serie: "010" },
+        { pueblo: "Barrio Arriba", serie: "010" },
+        { pueblo: "Clavellina", serie: "010" },
+        { pueblo: "Emma Balaguer Viuda Vallejo", serie: "010" },
+        { pueblo: "Las Barias", serie: "010" },
+        { pueblo: "La Estancia", serie: "010" },
+        { pueblo: "Las Lomas", serie: "010" },
+        { pueblo: "Los Javillos", serie: "010" },
+        { pueblo: "Estebanía", serie: "010" },
+        { pueblo: "Las Charcas", serie: "010" },
+        { pueblo: "Las Yayas de Viajama", serie: "010" },
+        { pueblo: "Sabana Yegua", serie: "010" },
+        { pueblo: "Hatillo", serie: "010" },
+        { pueblo: "Palmar de Ocoa", serie: "010" },
+        { pueblo: "Villarpando", serie: "010" },
+        { pueblo: "Hato Nuevo Cortés", serie: "010" },
+        { pueblo: "La Siembra", serie: "010" },
+        { pueblo: "Las Lagunas", serie: "010" },
+        { pueblo: "Los Fríos", serie: "010" },
+        { pueblo: "El Rosario", serie: "010" },
+        { pueblo: "Proyecto 4 Ganadero", serie: "010" },
+        { pueblo: "Proyecto 2-C", serie: "010" },
+        { pueblo: "Amiama Gómez", serie: "010" },
+        { pueblo: "Los Toros", serie: "010" },
+        { pueblo: "Tábara Abajo", serie: "010" },
+        { pueblo: "Padre de las Casas", serie: "017" },
+        { pueblo: "Puerto Viejo", serie: "099" },
+        { pueblo: "Guayabal", serie: "105" },
+        { pueblo: "Peralta", serie: "106" },
+        { pueblo: "Sabana Yegua (Distrito / Municipio)", serie: "107" }
+      ],
+      "Bahoruco": [
+        { pueblo: "Bahoruco (Neiba)", serie: "022" },
+        { pueblo: "Neiba", serie: "022" },
+        { pueblo: "El Palmar", serie: "022" },
+        { pueblo: "El Salado", serie: "022" },
+        { pueblo: "Las Clavellinas", serie: "022" },
+        { pueblo: "Cabeza de Toro", serie: "022" },
+        { pueblo: "Mena", serie: "022" },
+        { pueblo: "Monserrat", serie: "022" },
+        { pueblo: "Santa Bárbara (El 6)", serie: "022" },
+        { pueblo: "Santana", serie: "022" },
+        { pueblo: "Uvilla", serie: "022" },
+        { pueblo: "Villa Jaragua", serie: "078" },
+        { pueblo: "Tamayo", serie: "079" },
+        { pueblo: "Los Ríos", serie: "098" },
+        { pueblo: "Galván", serie: "113" }
+      ],
+      "Barahona": [
+        { pueblo: "Barahona", serie: "018" },
+        { pueblo: "El Cachón", serie: "018" },
+        { pueblo: "La Guázara", serie: "018" },
+        { pueblo: "Villa Central", serie: "018" },
+        { pueblo: "El Peñón", serie: "018" },
+        { pueblo: "Arroyo Dulce", serie: "018" },
+        { pueblo: "Fundación", serie: "018" },
+        { pueblo: "Pescadería", serie: "018" },
+        { pueblo: "Jaquimeyes", serie: "018" },
+        { pueblo: "Palo Alto", serie: "018" },
+        { pueblo: "La Ciénaga", serie: "018" },
+        { pueblo: "Bahoruco", serie: "018" },
+        { pueblo: "Las Salinas", serie: "018" },
+        { pueblo: "Los Patos", serie: "018" },
+        { pueblo: "Canoa", serie: "018" },
+        { pueblo: "Fondo Negro", serie: "018" },
+        { pueblo: "Quita Coraza", serie: "018" },
+        { pueblo: "Cabral", serie: "019" },
+        { pueblo: "Enriquillo", serie: "021" },
+        { pueblo: "Vicente Noble", serie: "076" },
+        { pueblo: "Paraíso", serie: "080" },
+        { pueblo: "Polo", serie: "111" }
+      ],
+      "Dajabón": [
+        { pueblo: "Restauración", serie: "043" },
+        { pueblo: "Dajabón", serie: "044" },
+        { pueblo: "Cañongo", serie: "044" },
+        { pueblo: "El Pino", serie: "044" },
+        { pueblo: "Manuel Bueno", serie: "044" },
+        { pueblo: "Santiago de la Cruz", serie: "044" },
+        { pueblo: "Partido", serie: "044" },
+        { pueblo: "Loma de Cabrera", serie: "073" },
+        { pueblo: "Capotillo", serie: "086" }
+      ],
+      "Duarte": [
+        { pueblo: "San Francisco de Macorís", serie: "056" },
+        { pueblo: "Cenoví", serie: "056" },
+        { pueblo: "Jaya", serie: "056" },
+        { pueblo: "La Peña", serie: "056" },
+        { pueblo: "Presidente Don Antonio Guzmán Fernández", serie: "056" },
+        { pueblo: "Arenoso", serie: "056" },
+        { pueblo: "Aguacate", serie: "056" },
+        { pueblo: "Las Coles", serie: "056" },
+        { pueblo: "Sabana Grande", serie: "056" },
+        { pueblo: "Las Guáranas", serie: "056" },
+        { pueblo: "Agua Santa de Yuna", serie: "056" },
+        { pueblo: "Barraquito", serie: "056" },
+        { pueblo: "Cristo Rey de Guaguas", serie: "056" },
+        { pueblo: "Las Táranas", serie: "056" },
+        { pueblo: "Pimentel", serie: "057" },
+        { pueblo: "Villa Riva", serie: "058" },
+        { pueblo: "Castillo", serie: "059" },
+        { pueblo: "Eugenio María de Hostos", serie: "062" },
+        { pueblo: "Limón del Yuna", serie: "119" }
+      ],
+      "El Seibo": [
+        { pueblo: "El Seibo", serie: "025" },
+        { pueblo: "Pedro Sánchez", serie: "025" },
+        { pueblo: "San Francisco-Vicentillo", serie: "025" },
+        { pueblo: "Santa Lucía", serie: "025" },
+        { pueblo: "El Cedro", serie: "025" },
+        { pueblo: "La Gina", serie: "025" },
+        { pueblo: "Miches", serie: "029" }
+      ],
+      "Elías Piña": [
+        { pueblo: "Bánica", serie: "015" },
+        { pueblo: "Comendador", serie: "016" },
+        { pueblo: "Guayabo", serie: "016" },
+        { pueblo: "Sabana Larga", serie: "016" },
+        { pueblo: "Sabana Cruz", serie: "016" },
+        { pueblo: "Sabana Higüero", serie: "016" },
+        { pueblo: "Guanito", serie: "016" },
+        { pueblo: "Rancho de la Guardia", serie: "016" },
+        { pueblo: "Juan Santiago", serie: "016" },
+        { pueblo: "Río Limpio", serie: "016" },
+        { pueblo: "Pedro Santana", serie: "074" },
+        { pueblo: "Hondo Valle", serie: "075" },
+        { pueblo: "Los Llanos (Elías Piña)", serie: "110" }
+      ],
+      "Espaillat": [
+        { pueblo: "Moca", serie: "054" },
+        { pueblo: "Canca La Reina", serie: "054" },
+        { pueblo: "El Higuerito", serie: "054" },
+        { pueblo: "Juan López", serie: "054" },
+        { pueblo: "La Ortega", serie: "054" },
+        { pueblo: "Las Lagunas", serie: "054" },
+        { pueblo: "Monte de la Jagua", serie: "054" },
+        { pueblo: "San Víctor", serie: "054" },
+        { pueblo: "Joba Arriba", serie: "054" },
+        { pueblo: "Veragua", serie: "054" },
+        { pueblo: "Villa Magante", serie: "054" },
+        { pueblo: "Jamao al Norte", serie: "054" },
+        { pueblo: "Gaspar Hernández", serie: "061" },
+        { pueblo: "Cayetano Germosén", serie: "088" },
+        { pueblo: "José Contreras", serie: "089" }
+      ],
+      "Hato Mayor": [
+        { pueblo: "Hato Mayor del Rey", serie: "027" },
+        { pueblo: "Guayabo Dulce", serie: "027" },
+        { pueblo: "Mata Palacio", serie: "027" },
+        { pueblo: "Yerba Buena", serie: "027" },
+        { pueblo: "Elupina Cordero de Las Cañitas", serie: "027" },
+        { pueblo: "Sabana de La Mar", serie: "067" },
+        { pueblo: "El Valle", serie: "100" }
+      ],
+      "Hermanas Mirabal": [
+        { pueblo: "Villa Tapia", serie: "051" },
+        { pueblo: "Salcedo", serie: "055" },
+        { pueblo: "Blanco", serie: "055" },
+        { pueblo: "Tenares", serie: "064" }
+      ],
+      "Independencia": [
+        { pueblo: "Duvergé", serie: "020" },
+        { pueblo: "Descubierta", serie: "070" },
+        { pueblo: "Jimaní", serie: "077" },
+        { pueblo: "Boca Cachón", serie: "077" },
+        { pueblo: "El Limón", serie: "077" },
+        { pueblo: "Cristóbal", serie: "077" },
+        { pueblo: "Batey 8", serie: "077" },
+        { pueblo: "Vengan a Ver", serie: "077" },
+        { pueblo: "La Colonia", serie: "077" },
+        { pueblo: "Guayabal", serie: "077" },
+        { pueblo: "Postrer Río", serie: "112" },
+        { pueblo: "Mella", serie: "114" }
+      ],
+      "La Altagracia": [
+        { pueblo: "Higüey", serie: "028" },
+        { pueblo: "La Otra Banda", serie: "028" },
+        { pueblo: "Lagunas de Nisibón", serie: "028" },
+        { pueblo: "Verón / Punta Cana", serie: "028" },
+        { pueblo: "San Rafael del Yuma", serie: "028" },
+        { pueblo: "San Rafael de Yuma (Municipio) / Bayahibe", serie: "085" }
+      ],
+      "La Romana": [
+        { pueblo: "La Romana", serie: "026" },
+        { pueblo: "Caleta", serie: "026" },
+        { pueblo: "Villa Hermosa", serie: "026" },
+        { pueblo: "Cumayasa", serie: "026" },
+        { pueblo: "Guaymate", serie: "103" }
+      ],
+      "La Vega": [
+        { pueblo: "La Vega", serie: "047" },
+        { pueblo: "El Ranchito", serie: "047" },
+        { pueblo: "Río Verde Arriba", serie: "047" },
+        { pueblo: "La Sabina", serie: "047" },
+        { pueblo: "Tireo", serie: "047" },
+        { pueblo: "Buena Vista", serie: "047" },
+        { pueblo: "Manabao", serie: "047" },
+        { pueblo: "Jima Abajo", serie: "047" },
+        { pueblo: "Rincón", serie: "047" },
+        { pueblo: "Jarabacoa", serie: "050" },
+        { pueblo: "Constanza", serie: "053" }
+      ],
+      "María Trinidad Sánchez": [
+        { pueblo: "Cabrera", serie: "060" },
+        { pueblo: "Matanzas (Nagua)", serie: "063" },
+        { pueblo: "Nagua", serie: "071" },
+        { pueblo: "Arroyo al Medio", serie: "071" },
+        { pueblo: "Las Gordas", serie: "071" },
+        { pueblo: "San José de Matanzas", serie: "071" },
+        { pueblo: "Arroyo Salado", serie: "071" },
+        { pueblo: "La Entrada", serie: "071" },
+        { pueblo: "El Factor", serie: "071" },
+        { pueblo: "El Pozo", serie: "071" },
+        { pueblo: "Río San Juan", serie: "081" }
+      ],
+      "Monseñor Nouel": [
+        { pueblo: "Bonao", serie: "048" },
+        { pueblo: "Arroyo Toro-Masipedro", serie: "048" },
+        { pueblo: "La Salvia / Los Quemados", serie: "048" },
+        { pueblo: "Jayaco", serie: "048" },
+        { pueblo: "Juma Bejucal", serie: "048" },
+        { pueblo: "Sabana del Puerto", serie: "048" },
+        { pueblo: "Maimón", serie: "048" },
+        { pueblo: "Piedra Blanca", serie: "048" },
+        { pueblo: "Juan Adrián", serie: "048" },
+        { pueblo: "Villa Sonador", serie: "048" }
+      ],
+      "Monte Cristi": [
+        { pueblo: "Monte Cristi", serie: "041" },
+        { pueblo: "Palo Verde", serie: "041" },
+        { pueblo: "Cana Chapetón", serie: "041" },
+        { pueblo: "Hatillo Palma", serie: "041" },
+        { pueblo: "Villa Elisa", serie: "041" },
+        { pueblo: "Guayubín", serie: "045" },
+        { pueblo: "Villa Vásquez", serie: "072" },
+        { pueblo: "Castañuelas", serie: "101" },
+        { pueblo: "Pepillo Salcedo (Manzanillo)", serie: "115" },
+        { pueblo: "La Mata de Santa Cruz", serie: "117" }
+      ],
+      "Monte Plata": [
+        { pueblo: "Bayaguana", serie: "004" },
+        { pueblo: "Yamasá", serie: "005" },
+        { pueblo: "Guerra", serie: "006" },
+        { pueblo: "Monte Plata", serie: "008" },
+        { pueblo: "Peralvillo", serie: "008" },
+        { pueblo: "Boyá", serie: "008" },
+        { pueblo: "Chirino", serie: "008" },
+        { pueblo: "Don Juan", serie: "008" },
+        { pueblo: "Gonzalo", serie: "008" },
+        { pueblo: "Los Botados", serie: "008" },
+        { pueblo: "Sabana Grande de Boyá", serie: "090" }
+      ],
+      "Pedernales": [
+        { pueblo: "Pedernales", serie: "069" },
+        { pueblo: "José Francisco Peña Gómez", serie: "069" },
+        { pueblo: "Juancho", serie: "069" },
+        { pueblo: "Oviedo", serie: "091" }
+      ],
+      "Peravia": [
+        { pueblo: "Baní (Peravia)", serie: "003" },
+        { pueblo: "Catalina", serie: "003" },
+        { pueblo: "El Corretón", serie: "003" },
+        { pueblo: "El Limonal", serie: "003" },
+        { pueblo: "Las Barias", serie: "003" },
+        { pueblo: "Matanzas", serie: "003" },
+        { pueblo: "Paya", serie: "003" },
+        { pueblo: "Sabana Buey", serie: "003" },
+        { pueblo: "Villa Fundación", serie: "003" },
+        { pueblo: "Villa Sombrero", serie: "003" },
+        { pueblo: "Nizao", serie: "003" },
+        { pueblo: "Pizarrete", serie: "003" },
+        { pueblo: "Santana", serie: "003" },
+        { pueblo: "Villa Montellano", serie: "003" }
+      ],
+      "Puerto Plata": [
+        { pueblo: "Puerto Plata (San Felipe)", serie: "037" },
+        { pueblo: "Yásica Arriba", serie: "037" },
+        { pueblo: "Río Grande", serie: "037" },
+        { pueblo: "Navas", serie: "037" },
+        { pueblo: "Belloso", serie: "037" },
+        { pueblo: "Estrecho", serie: "037" },
+        { pueblo: "Cabarete", serie: "037" },
+        { pueblo: "Sabaneta de Yásica", serie: "037" },
+        { pueblo: "Villa Isabela", serie: "037" },
+        { pueblo: "Estero Hondo", serie: "037" },
+        { pueblo: "Gualete", serie: "037" },
+        { pueblo: "La Jaiba", serie: "037" },
+        { pueblo: "Villa Montellano", serie: "037" },
+        { pueblo: "Imbert", serie: "038" },
+        { pueblo: "Altamira", serie: "039" },
+        { pueblo: "Luperón", serie: "040" },
+        { pueblo: "Sosúa", serie: "097" },
+        { pueblo: "Mamey - Los Hidalgos", serie: "102" },
+        { pueblo: "Maimón (Puerto Plata)", serie: "118" },
+        { pueblo: "La Isabela", serie: "120" },
+        { pueblo: "Guananico", serie: "121" }
+      ],
+      "Samaná": [
+        { pueblo: "Samaná", serie: "065" },
+        { pueblo: "Arroyo Barril", serie: "065" },
+        { pueblo: "El Limón", serie: "065" },
+        { pueblo: "Las Galeras", serie: "065" },
+        { pueblo: "Las Terrenas", serie: "065" },
+        { pueblo: "Sánchez", serie: "066" }
+      ],
+      "San Cristóbal": [
+        { pueblo: "San Cristóbal", serie: "002" },
+        { pueblo: "Los Cacaos", serie: "002" },
+        { pueblo: "Hato Damas", serie: "002" },
+        { pueblo: "El Carril", serie: "002" },
+        { pueblo: "Cambita El Pueblecito", serie: "002" },
+        { pueblo: "San Gregorio de Nigua", serie: "002" },
+        { pueblo: "La Cuchilla", serie: "002" },
+        { pueblo: "Medina", serie: "002" },
+        { pueblo: "San José del Puerto", serie: "002" },
+        { pueblo: "Villa Altagracia", serie: "068" },
+        { pueblo: "Yaguate", serie: "082" },
+        { pueblo: "Palenque (Sabana Grande)", serie: "083" },
+        { pueblo: "Bajos de Haina", serie: "093" },
+        { pueblo: "Cambita Garabito", serie: "104" }
+      ],
+      "San José de Ocoa": [
+        { pueblo: "San José de Ocoa", serie: "013" },
+        { pueblo: "El Naranjal", serie: "013" },
+        { pueblo: "El Pinar", serie: "013" },
+        { pueblo: "La Ciénaga", serie: "013" },
+        { pueblo: "Las Auyamas", serie: "013" },
+        { pueblo: "Nizao (Ocoa)", serie: "084" }
+      ],
+      "San Juan": [
+        { pueblo: "Las Matas de Farfán", serie: "011" },
+        { pueblo: "Carrera de Yegua", serie: "011" },
+        { pueblo: "Matayaya", serie: "011" },
+        { pueblo: "Jorjillo", serie: "011" },
+        { pueblo: "San Juan de la Maguana", serie: "012" },
+        { pueblo: "El Rosario", serie: "012" },
+        { pueblo: "Guanito", serie: "012" },
+        { pueblo: "Hato del Padre", serie: "012" },
+        { pueblo: "La Jagua", serie: "012" },
+        { pueblo: "Las Charcas de María Nova", serie: "012" },
+        { pueblo: "Pedro Corto", serie: "012" },
+        { pueblo: "Sabana Alta", serie: "012" },
+        { pueblo: "Sabaneta", serie: "012" },
+        { pueblo: "Arroyo Cano", serie: "012" },
+        { pueblo: "Yaque", serie: "012" },
+        { pueblo: "Batista", serie: "012" },
+        { pueblo: "Derrumbadero", serie: "012" },
+        { pueblo: "Juan de Herrera", serie: "012" },
+        { pueblo: "Jinova", serie: "012" },
+        { pueblo: "El Cercado", serie: "014" },
+        { pueblo: "Bohechío", serie: "108" },
+        { pueblo: "Vallejuelo", serie: "109" }
+      ],
+      "San Pedro de Macorís": [
+        { pueblo: "San Pedro de Macorís", serie: "023" },
+        { pueblo: "Consuelo", serie: "023" },
+        { pueblo: "Guayacanes", serie: "023" },
+        { pueblo: "Quisqueya", serie: "023" },
+        { pueblo: "El Puerto", serie: "023" },
+        { pueblo: "Gautier", serie: "023" },
+        { pueblo: "San José de Los Llanos", serie: "024" },
+        { pueblo: "Ramón Santana", serie: "030" }
+      ],
+      "Sánchez Ramírez": [
+        { pueblo: "Cotuí", serie: "049" },
+        { pueblo: "Caballero", serie: "049" },
+        { pueblo: "Comedero Arriba", serie: "049" },
+        { pueblo: "Quita Sueño", serie: "049" },
+        { pueblo: "Cevicos", serie: "052" },
+        { pueblo: "Fantino", serie: "087" }
+      ],
+      "Santiago": [
+        { pueblo: "Santiago de los Caballeros", serie: "031" },
+        { pueblo: "Baitoa", serie: "031" },
+        { pueblo: "Hato del Yaque", serie: "031" },
+        { pueblo: "La Canela", serie: "031" },
+        { pueblo: "Pedro García", serie: "031" },
+        { pueblo: "San Francisco de Jacagua", serie: "031" },
+        { pueblo: "El Caimito", serie: "031" },
+        { pueblo: "Juncalito", serie: "031" },
+        { pueblo: "Las Palomas", serie: "031" },
+        { pueblo: "Puñal", serie: "031" },
+        { pueblo: "Canabacoa", serie: "031" },
+        { pueblo: "Guayabal", serie: "031" },
+        { pueblo: "Sabana Iglesia", serie: "031" },
+        { pueblo: "El Rubio", serie: "031" },
+        { pueblo: "La Cuesta", serie: "031" },
+        { pueblo: "Las Placetas", serie: "031" },
+        { pueblo: "Canca La Piedra", serie: "031" },
+        { pueblo: "El Limón", serie: "031" },
+        { pueblo: "Palmar Arriba", serie: "031" },
+        { pueblo: "Tamboril", serie: "032" },
+        { pueblo: "Jánico", serie: "035" },
+        { pueblo: "San José de Las Matas", serie: "036" },
+        { pueblo: "Villa González", serie: "094" },
+        { pueblo: "Licey al Medio", serie: "095" },
+        { pueblo: "Villa Bisonó (Navarrete)", serie: "096" }
+      ],
+      "Santiago Rodríguez": [
+        { pueblo: "Monción", serie: "042" },
+        { pueblo: "San Ignacio de Sabaneta", serie: "046" },
+        { pueblo: "Villa de Los Almácigos", serie: "116" }
+      ],
+      "Valverde": [
+        { pueblo: "Esperanza", serie: "033" },
+        { pueblo: "Mao", serie: "034" },
+        { pueblo: "Ámina", serie: "034" },
+        { pueblo: "Guatapanal", serie: "034" },
+        { pueblo: "Jaibón (Pueblo Nuevo)", serie: "034" },
+        { pueblo: "Boca de Mao", serie: "034" },
+        { pueblo: "Jicomé", serie: "034" },
+        { pueblo: "Maizal", serie: "034" },
+        { pueblo: "Paradero", serie: "034" },
+        { pueblo: "Cruce de Guayacanes", serie: "034" },
+        { pueblo: "Jaibón", serie: "034" },
+        { pueblo: "La Caya", serie: "034" },
+        { pueblo: "Laguna Salada", serie: "092" }
+      ]
+    };
+
+    var enlaceGeneradoGlobal = "";
+
+    function obtenerRegistros() {
+      try {
+        return JSON.parse(localStorage.getItem('cvd_registros') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function calcularComite(posicion) {
+      return Math.floor((posicion - 1) / MIEMBROS_POR_COMITE) + 1;
+    }
+
+    function cargarPueblos() {
+      var selectProvincia = document.getElementById('provincia');
+      var selectPueblo = document.getElementById('pueblo');
+      var prov = selectProvincia.value;
+      selectPueblo.innerHTML = '';
+      if (seriesPorProvincia[prov]) {
+        seriesPorProvincia[prov].forEach(function(item) {
+          var opt = document.createElement('option');
+          opt.value = item.serie;
+          opt.textContent = item.pueblo + ' (Serie ' + item.serie + ')';
+          selectPueblo.appendChild(opt);
+        });
+      }
+      actualizarPreviewSerie();
+    }
+
+    function toggleManual() {
+      var chk = document.getElementById('chkManual').checked;
+      document.getElementById('manualBox').classList.toggle('hidden', !chk);
+      actualizarPreviewSerie();
+    }
+
+    function actualizarPreviewSerie() {
+      var chk = document.getElementById('chkManual').checked;
+      var seriePreview = document.getElementById('seriePreview');
+      if (chk) {
+        var val = document.getElementById('serieManual').value.replace(/[^0-9]/g, '');
+        seriePreview.textContent = 'Código de serie manual de este pueblo: ' + (val ? val.padStart(3, '0') : '---');
+      } else {
+        var selectPueblo = document.getElementById('pueblo');
+        seriePreview.textContent = 'Código de serie de este pueblo: ' + (selectPueblo.value || '---');
+      }
+    }
+
+    function toggleSerie(mostrar) {
+      var group = document.getElementById('serieGroup');
+      if (group) {
+        group.classList.toggle('hidden', !mostrar);
+      }
+    }
+
+    function generarCodigoCVD(comite, serie, posicion, esDominicanoCadena) {
+      var comiteFmt = String(comite).padStart(3, '0');
+      var serieFmt = String(serie).padStart(3, '0');
+      var posicionFmt = String(posicion).padStart(6, '0');
+      return esDominicanoCadena
+        ? 'CVD-' + comiteFmt + '-' + serieFmt + '-' + posicionFmt
+        : 'COL-' + comiteFmt + '-' + posicionFmt;
+    }
+
+    function copiarEnlace() {
+      if (!enlaceGeneradoGlobal) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(enlaceGeneradoGlobal).then(function() {
+          alert('Enlace copiado al portapapeles.');
+        });
+      } else {
+        prompt('Copia este enlace:', enlaceGeneradoGlobal);
+      }
+    }
+
+    function inicializarFormulario() {
+      var selectProvincia = document.getElementById('provincia');
+      selectProvincia.innerHTML = '';
+      Object.keys(seriesPorProvincia).forEach(function(prov) {
+        var opt = document.createElement('option');
+        opt.value = prov;
+        opt.textContent = prov;
+        selectProvincia.appendChild(opt);
+      });
+
+      cargarPueblos();
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var refCodigo = urlParams.get('ref');
+      if (refCodigo) {
+        document.getElementById('refBanner').classList.remove('hidden');
+        document.getElementById('refText').textContent = refCodigo;
+      }
+
+      document.getElementById('cvdForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var errorMsg = document.getElementById('errorMsg');
+        errorMsg.style.display = 'none';
+
+        var nombre = document.getElementById('nombre').value.trim();
+        var telefono = document.getElementById('telefono').value.trim();
+        var tipo = document.querySelector('input[name="tipo"]:checked').value;
+        var esDominicanoCadena = tipo === 'CVD';
+        var serie = '000';
+        var puebloTexto = 'Externo';
+
+        if (esDominicanoCadena) {
+          if (document.getElementById('chkManual').checked) {
+            var pMan = document.getElementById('puebloManual').value.trim();
+            var sMan = document.getElementById('serieManual').value.replace(/[^0-9]/g, '');
+            if (!pMan || !sMan) {
+              errorMsg.textContent = 'Por favor escribe el nombre del pueblo y el número de serie de 3 dígitos.';
+              errorMsg.style.display = 'block';
+              return;
+            }
+            serie = sMan.padStart(3, '0');
+            puebloTexto = pMan + ' (Serie ' + serie + ')';
+          } else {
+            var selectPueblo = document.getElementById('pueblo');
+            serie = selectPueblo.value;
+            puebloTexto = selectPueblo.options[selectPueblo.selectedIndex].text;
+          }
+        }
+
+        var registros = obtenerRegistros();
+        var duplicadoTel = registros.find(function(r) { return r.telefono === telefono; });
+        if (duplicadoTel) {
+          errorMsg.textContent = 'Este teléfono ya está registrado con el código: ' + duplicadoTel.codigo;
+          errorMsg.style.display = 'block';
+          return;
+        }
+
+        var duplicadoNombre = registros.find(function(r) { return r.nombre.toLowerCase() === nombre.toLowerCase(); });
+        if (duplicadoNombre) {
+          errorMsg.textContent = 'Ya existe un registro con este mismo nombre y apellidos.';
+          errorMsg.style.display = 'block';
+          return;
+        }
+
+        var posicion = registros.length + 1;
+        var comite = calcularComite(posicion);
+        var codigoFinal = generarCodigoCVD(comite, serie, posicion, esDominicanoCadena);
+
+        registros.push({
+          nombre: nombre,
+          telefono: telefono,
+          tipo: tipo,
+          comite: comite,
+          provincia: esDominicanoCadena ? selectProvincia.value : 'Exterior / Externo',
+          pueblo: puebloTexto,
+          serie: serie,
+          posicion: posicion,
+          codigo: codigoFinal,
+          referido_por: refCodigo || null,
+          estado: 'Pendiente de verificación',
+          fecha: new Date().toLocaleString('es-DO')
+        });
+        localStorage.setItem('cvd_registros', JSON.stringify(registros));
+
+        var baseUrl = window.location.href.split('?')[0];
+        enlaceGeneradoGlobal = baseUrl + '?ref=' + codigoFinal;
+        var textoWA = encodeURIComponent(
+          'Ya tengo mi código en la Cadena de Vigilancia por la Dominicanidad (' + codigoFinal + '). ' +
+          'Únete con mi enlace para reclamar tu número y activar nuestra célula: ' + enlaceGeneradoGlobal
+        );
+
+        document.getElementById('cvdForm').style.display = 'none';
+        document.getElementById('codigoGenerado').textContent = codigoFinal;
+        document.getElementById('detalleComite').textContent =
+          'Comité asignado: ' + String(comite).padStart(3, '0') + ' (Posición ' + posicion + ' de la cadena)';
+        document.getElementById('waLink').href = 'https://wa.me/?text=' + textoWA;
+        document.getElementById('resultado').style.display = 'block';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', inicializarFormulario);
+  </script>
+
+</body>
+</html>
